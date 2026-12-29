@@ -1,31 +1,26 @@
 ---
 type: Index
 title: Episodes
-description: One directory per unit of asked work — brief in, findings out — beside the sources, in OKF format; the episode history of this repo. Not loaded into sessions by default; consulted on demand ("why did X change?") and at session start for pending episodes.
-timestamp: 2026-10-28
+description: The briefs and findings of the two changes to this repo that were reviewed while the episode flow was law (v1.0.0 to v1.1.2). History — the flow was retired on 2026-12-29 and nothing is added here. Consulted on demand ("why did X change?").
+timestamp: 2026-12-29
 ---
 
 # Episodes
 
-An **episode** is one unit of asked work, end to end: a brief
-(Devon's approved plan, in frontmatter) → the work → the gate → a
-review → Devon's authorization → integration. Each lives in its own
-`<date>-<topic>/` directory holding its tapes: `brief.md` (intent)
-and one findings tape per author (evidence). The convention is
-`conventions/episodes.md`; the rationale is `reintegration.md`.
+This directory is history. From v1.0.0 to v1.1.2 the law prescribed
+that every unit of asked work was an **episode**: a brief (Devon's
+approved plan, in frontmatter) → the work → the gate → a review →
+Devon's authorization → integration, with each episode in its own
+`<date>-<topic>/` directory holding `brief.md` and one findings file
+per author. The episode flow was retired from the law on 2026-12-29;
+its mechanics, the reason it lost and what would justify bringing it
+back are in the trace note `episodic-era.md`, and the full text of the
+convention is in this repo's history at tag `v1.1.2`
+(`conventions/episodes.md`). The rationale for the flow is in
+`reintegration.md`.
 
-Status is in each brief's frontmatter: `draft` (planning paused),
-`pending` (open), `merged` (closed). A session starting work lists
-the pending ones first. No numbering, no seasons: the date and the
-topic are the identity.
-
-## Draft
-
-*(none)*
-
-## Pending
-
-*(none)*
+Nothing is added here. Later design-bearing changes to this repo are
+recorded in `NOTES.md`.
 
 ## Merged
 

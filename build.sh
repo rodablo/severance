@@ -35,7 +35,7 @@ frontmatter() {
 {
     frontmatter 'Convention' \
         'SEVERANCE — the Unsevered workflow (SPEC)' \
-        "The Severance workflow's binding law in its Unsevered form — constitution, the episodes convention and the other conventions, profile contract — amalgamated at v$VERSION. Vendored copy: do not edit; update by re-vendoring a release." \
+        "The Severance workflow's binding law in its Unsevered form — constitution, the trees convention and the other conventions, profile contract — amalgamated at v$VERSION. Vendored copy: do not edit; update by re-vendoring a release." \
         '[severance, spec, workflow, vendored]'
     for f in $(section spec); do
         printf '\n<!-- ═══ source: %s ═══ -->\n\n' "$f"

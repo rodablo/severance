@@ -26,6 +26,16 @@ unchanged. Constraint 2 still holds in its plain reading: this repo is
 worked on in a single-session lane with no consumer machinery — and
 now that no lane has a role split, nothing about it is special.
 
+**2026-12-29 — superseded in part.** The episode flow was retired
+from the SPEC (`episodic-era.md`): the law now covers the record —
+the trees and the rules for reading, writing and acting on them — and
+leaves how work is built to each consumer's profile. Downside 3 below
+("all-or-nothing adoption") is what forced it: the second consumer
+adopted half the law, and the other half kept misleading its
+sessions. The profile contract's "Scope" section is now where a
+consumer declares what it narrows. The packaging and release design
+is unchanged.
+
 ## Constraints (facts, not preferences)
 
 1. **Consumers must be self-sufficient from a single clone.** Cloud

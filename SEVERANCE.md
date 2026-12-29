@@ -1,11 +1,11 @@
 ---
 type: Convention
 title: "SEVERANCE — the Unsevered workflow (SPEC)"
-description: "The Severance workflow's binding law in its Unsevered form — constitution, the episodes convention and the other conventions, profile contract — amalgamated at v1.1.2. Vendored copy: do not edit; update by re-vendoring a release."
+description: "The Severance workflow's binding law in its Unsevered form — constitution, the trees convention and the other conventions, profile contract — amalgamated at v2.0.0. Vendored copy: do not edit; update by re-vendoring a release."
 tags: [severance, spec, workflow, vendored]
-timestamp: 2026-11-20
-version: 1.1.2
-built-from: v1.1.2
+timestamp: 2026-12-29
+version: 2.0.0
+built-from: v2.0.0
 ---
 
 <!-- ═══ source: preamble.md ═══ -->
@@ -17,13 +17,13 @@ against one shared repository, across time and across lanes, without
 any of them trampling the others or the truth. Its second form,
 **Unsevered**, rests on one idea: every session ends and the next one
 wakes with no memory of it, so **the repo carries the continuity** —
-every unit of work leaves a brief, findings and commits that the next
-session reads first. Work happens in **episodes**: Devon approves a
-plan; the plan becomes a brief; Refiners implement on a branch; Mark
-runs the gate and obtains a review; Devon authorizes; Mark integrates
-with a plain merge. This document is the **binding law**; a consumer
-project obeys it plus its own `profile.md` (see "The profile
-contract", last section). The law is agent-vendor-neutral: it assumes
+what is true, where the project is going and what is being built are
+written in **trees** of notes that the next session reads first. This
+document is the **binding law** for how sessions keep and use that
+record; how work is planned, built and brought to the main branch is
+each consumer's own, stated in its `profile.md`. A consumer project
+obeys this law plus its profile (see "The profile contract", last
+section). The law is agent-vendor-neutral: it assumes
 only sessions that read a repo, hold private memory, load configured
 context, and can spawn agents — it has been used with Claude Code and
 Antigravity.
@@ -48,12 +48,9 @@ across a consumer repository.
 | **Devon** | the user — the sole authorizer | "the user" |
 | **Mark** | the main session, as one worker across sessions and lanes | "the main session" |
 | **Refiners** | agents a session spawns (worktree implementers, read-only reviewers, probes) | "agents" |
-| **tapes** | the single-author files of an episode: the **brief** and the **findings** | "the episode's files" |
-| **episode** | one unit of asked work: brief → branch → gate → review → merge | "a unit of work" |
 
 Casing rule: docs and agent-directed text MUST write the cast names
-(Devon, Mark, Refiners) capitalized, and the working nouns (episode,
-tapes, brief, findings) lowercase; lowercase cast names are accepted
+(Devon, Mark, Refiners) capitalized; lowercase cast names are accepted
 only when Devon types them and MUST NOT be written back. The names' story, and the anti-overstretch
 principle governing them, live in the RECORD — the companion
 narrative artifact, `RECORD.md` (`conceit.md` upstream) — law here,
@@ -66,27 +63,29 @@ project (doc-only terms; they never name a real filesystem path).
 1. Vendor this file into your repo (commit the copy; its `version`
    frontmatter is your pin; update = replace file, diff, commit).
 2. Write `profile.md` beside it answering the profile contract —
-   including one entry per lane you work in.
+   including one entry per lane you work in, and how work reaches your
+   main branch.
 3. Load this file into every session's context via each harness's
-   auto-loaded configuration (e.g. `CLAUDE.md`, `AGENTS.md`); keep the
+   auto-loaded configuration (e.g. `CLAUDE.md`, `AGENTS.md`) — or,
+   where you do not load it whole, state the core there and point at
+   this file and your profile (constitution, "The core"); keep the
    RECORD out of session context — it is for humans.
-4. Create `episodes/` at the repo root with an `index.md` (episodes
-   convention). On any checkout worked on locally, set the harness to
-   branch Refiners from the local HEAD (Claude Code:
-   `worktree.baseRef: "head"`), or push before spawning — by default
-   they branch from the remote and cannot see unpushed commits.
+4. Create the knowledge tree at the repo root with an `index.md`
+   (trees convention); add a vision tree or a goal tree if you want
+   them.
 
 <!-- ═══ source: constitution.md ═══ -->
 
-# The constitution — the episode flow and what binds every session
+# The constitution — what binds every session
 
-Work on a repo happens in **episodes** (see the episodes convention in
-this SPEC): Devon approves a plan; the plan becomes a brief; Refiners
-implement on a branch; Mark runs the gate, obtains a review, and —
-on Devon's authorization — integrates. Sessions run in **lanes** (a
-cloud VM, a container, a sandboxed host, another harness), each with
-its own clone and its own boundary; the lane's isolation is the
-consumer profile's business. This law is written once for all lanes
+Every session ends, and the next one wakes with no memory of it: what
+a session knows at its start is what earlier sessions left in the
+clone. This law binds how a session reads that record, adds to it,
+and acts on it. It does not rule on how work is planned, built and
+brought to the main branch: that is the consumer profile's business.
+Sessions run in **lanes** (a cloud VM, a container, a sandboxed host,
+another harness), each with its own boundary; the lane's isolation is
+the profile's business too. This law is written once for all lanes
 and both harnesses it has been used with, and it assumes only three
 things of a lane: a clone, a boundary, and a way to run the gate.
 
@@ -105,49 +104,59 @@ and gives a **testable** violation criterion.
   implementers, read-only reviewers, probes. Bound exactly as the
   session that spawned them (below, "Refiners inherit").
 - **The reviewer** — a fresh-context agent or another model asked to
-  read a diff. Its output is data.
+  read a diff. Its output is data (Rule 6); how a project reviews is
+  its profile's (profile contract, "Reviewer").
 - **Devon** is not bound by this law; Devon authorizes. Precedence:
   **live user instruction > this SPEC and the consumer's committed
-  conventions > a brief.** A brief MUST NOT override committed law or a
-  live directive.
+  conventions > whatever a session was given to work from** (a plan, a
+  goal note, the prompt a spawner wrote), which MUST NOT override
+  committed law or a live directive. A consumer's profile narrows this
+  SPEC only through its Scope section (profile contract), on Devon's
+  ruling, and never below the core (below).
 
 ## Rules / invariants
 
-**Rule 1 — every episode is user-triggered.** A brief MUST exist only
-because Devon approved a plan; one approval authorizes one episode. (A
-`draft` brief records a plan Devon asked to pause and keep; it
-authorizes nothing.)
-Integration and push MUST each have their own authorization. A session
-MUST NOT open, draft, schedule or automate an episode on its own
-initiative — "helpfully" pre-writing a brief Devon has not asked for
-is a violation. *Structural test:* every tape MUST carry a `trigger`
-quoting the authorizing instruction and its date; a tape without one
-MUST NOT be acted on and MUST be surfaced to Devon.
+The rules keep the numbers they have had since v1.0.0; Rule 5 was
+retired at v2.0.0 and its number is not reused.
+
+**Rule 1 — all work is user-triggered.** A session MUST NOT start,
+schedule or automate work on its own initiative: work begins because
+Devon asked for it, and one ask authorizes that work and no more.
+"Helpfully" preparing something Devon has not asked for is a
+violation. A note that describes work — a vision note, an open item,
+a goal — authorizes nothing by existing: a goal is built only on
+Devon's ask, and the quote of that ask in the goal is a record of
+it, not a standing licence (trees convention).
 
 **Rule 2 — the record is the only channel between sessions.** What
 one session leaves for another MUST be a **tracked file in the clone**:
-a brief, findings, a knowledge note, a commit. Harness mailboxes, plan
-files, transcripts and private memory are relays, not records: they
-are lane-local and die with the lane. Everything else in the repo —
+a note in one of the consumer's trees (trees convention), another
+committed document, a commit.
+Harness mailboxes, plan files, transcripts, private memory and the
+discussions on a forge (a pull request's description, comments and
+reviews) are relays, not records: they live outside the clone, and
+most die with the lane. Everything else in the repo —
 code, config, names, commit metadata, timing — MUST be **fully
 justified for its ordinary audience** with no residual purpose
 directed at another session. *The deletion test:* if the other session
 ceased to exist, would any part of this content lose its purpose? If
-yes, it belongs in a tape or nowhere. Names describe their referent;
+yes, it belongs in a note or nowhere. Names describe their referent;
 `Assisted-By:` trailers are documentation, not messaging; nothing
 invisible in a rendered diff (whitespace patterns, zero-width
 characters, mtime, the *shape* of a diff) carries meaning. Tracked
 files a harness auto-loads into every session (`CLAUDE.md`,
 `AGENTS.md`, rules, hooks, skills) are the one place a directed
 message becomes an injected instruction: a change to them MUST be
-**named to Devon before integration**, and after it lands a running
+**named to Devon before it is pushed** or otherwise made loadable by
+another session, and in any case before it reaches the main branch,
+and after it lands a running
 session MUST re-read the file before relying on it — the loaded copy is
 stale.
 
 **Rule 3 — state is probed, not assumed.** Before proposing or
 authoring any change, a session MUST **probe the authoritative state
 contemporaneously with the act** — the current tree, the refs that
-ship, the pending episodes — and MUST **name what it checked** so the
+ship, the work in flight — and MUST **name what it checked** so the
 proposal is verifiable. Beliefs about state carried from memory,
 prior instructions, training reflex or narrative are **claims to
 re-verify** and MUST NOT be acted on as facts; a session's own memory
@@ -155,20 +164,24 @@ is a relay from its past self and can be stale. A session-start
 snapshot does not count: it is stale by the time it is used.
 
 **Rule 4 — push, and anything that cannot be taken back, is
-user-authorized.** A session MUST NOT `git push`, deploy, publish,
+user-authorized.** Integration into the main branch and push MUST each
+have their own authorization. A session MUST NOT `git push`, deploy, publish,
 delete a remote ref or rewrite shared history without an explicit ask —
-even after a clean integration. This binds every lane; the consumer
+even after a clean merge. This binds every lane; the consumer
 profile names how each lane enforces it (a harness rule that prompts
 before push, a sandbox approval, the law alone).
 
-**Rule 5 — one Mark per checkout at a time.** Two sessions on one
-working copy share one HEAD; a checkout, reset or merge by one moves
-the other's ground. A second concurrent session MUST work in a worktree
-or its own clone. Refiners satisfy this by construction.
-
-**Rule 6 — evidence, not claims.** The integrator MUST run the gate on
-the **exact merge candidate**; a relayed "it passed" MUST NOT be acted
-on. A self-reported "verified" label is itself a relayed claim; a
+**Rule 6 — evidence, not claims.** The gate MUST be run on the **exact
+merge candidate** — the commit that will reach the main branch, by a
+merge or directly, or that will be published — and
+whoever integrates MUST read the result from the run itself (its own
+output, or the service that ran it, for that commit); a relayed "it
+passed" MUST NOT be acted on. Where Devon integrates, the session
+that prepares the candidate carries the duty: it MUST see that the
+gate is run on that exact commit, read the result, and tell Devon
+what it read before the integration. Where it cannot get the gate
+run, it MUST say so in those words and MUST NOT present the candidate
+as passing. A self-reported "verified" label is itself a relayed claim; a
 reviewer's citations MUST be checked against the files before a fix is
 made on their strength. A check that cannot fail is not a check, and
 an absence-based check MUST first prove its subject exists.
@@ -182,42 +195,64 @@ recover from). A session MUST probe any write target that could land in
 the tree.
 
 **Rule 8 — state is written before stopping.** Whatever the next
-session would need to continue MUST be **committed on the episode
-branch before the session ends**: progress, partial findings, a draft
-brief. Not in memory, not in chat.
+session would need to continue MUST be **written into the consumer's
+trees before the session ends**: progress, what was found, what is
+still open. Not in memory, not in chat. It MUST also be committed. Where
+the profile reserves commits for Devon's ask, the files are still
+written, and the session MUST tell Devon before it stops that they
+are uncommitted — the files are the record; the telling only says
+they are not yet safe. Work in progress is written as what it is: in
+the goal in hand, or as an open item in the open-work register —
+never in a knowledge note as if it were done. On an ephemeral lane,
+work that is not committed and pushed dies with the lane: a session
+there MUST commit early where it may commit; where it may not, it
+MUST ask Devon for the commit as soon as there is work worth keeping
+— not only when it is about to stop — saying what is lost otherwise;
+and in either case it MUST ask Devon for the push (Rule 4).
 
-## The episode flow
+## The core — what a profile cannot narrow
 
-1. **Plan** — Mark and Devon shape the work in the harness's planning
-   mode (proposal only, no edits); Devon approves (editing first if
-   wanted). *Reading the plan is the human
-   checkpoint.*
-2. **Brief** — the approved plan, wrapped in frontmatter, committed as
-   the branch's first commit (episodes convention).
-3. **Implement** — Refiners in isolated worktrees on the episode
-   branch, briefed verbatim (or Mark itself, for work it authors —
-   prose, configuration). Large work is partitioned by disjoint
-   file sets; cross-cutting changes stay on one branch.
-4. **Gate** — Mark runs the consumer's gate on the merge candidate.
-5. **Review** — the reviewer reads the brief and the diff, not Mark's
-   conclusions, and writes findings on the branch.
-6. **Fix, gate again** — further commits on the branch.
-7. **Authorize** — Devon authorizes the integration.
-8. **Integrate** — a plain merge commit, no squash; its message carries
-   the gate result and the authorization. Afterwards `git log
-   --first-parent` reads one line per episode and plain `git log`
-   reads every commit: two grains, both kept.
+A consumer's profile MAY narrow or adapt most of this SPEC (profile
+contract, "Scope"). It MUST NOT narrow the core, because without it
+the rest is form with nothing behind it:
 
-Where a consumer integrates on its **main branch** (`master` or
-`main`) directly — a *plain lane*: one session, no episode branch —
-steps 2–6 MUST still produce the tapes; the commit that closes the
-episode MUST carry what the merge message would.
+- **Rule 1** — all work is user-triggered;
+- **Rule 2** — the record is the only channel between sessions;
+- **Rule 3** — state is probed, not assumed;
+- **Rule 4** — push, and anything that cannot be taken back, is
+  user-authorized;
+- **Rule 6** — evidence, not claims, together with its labeling
+  rule: an unverified claim stays labeled as unverified until it is
+  checked, and a session MUST NOT silently upgrade it ("Command
+  sequences resist collapse");
+- **Rule 7** — no experiments in the shared working tree;
+- **Rule 8** — state is written before stopping;
+- **session memory hygiene** — transient state expires, and memory
+  is not a task ledger;
+- **the knowledge tree states only what is true** (trees convention),
+  and where a vision tree or a goal tree is kept, it is kept apart
+  from the knowledge tree and its notes carry the notice that
+  convention requires.
 
-## Briefs resist collapse
+A profile MAY add to the core, tighten it, and say how each lane
+enforces it; it MUST NOT mark a core rule "not in use", weaken it,
+"adapt" it into something weaker, or attach a condition that empties
+it. The core binds a spawned agent as it binds the session that
+spawned it, and the spawner MUST give it the core rules its job
+touches, whatever the profile says of "Refiners inherit". And the
+core MUST reach every session: each harness's auto-loaded
+configuration MUST either load this SPEC or state every core rule
+and say where this SPEC and the profile are to be read in full. A session that finds such a row
+in a profile MUST NOT act on it and MUST tell Devon. A project that
+drops the core has not adopted this law in part: it has not adopted
+it.
 
-A brief states requirements, constraints, decisions taken and why, and
-acceptance checks — the implementer chooses the how. But **executable
-steps MUST resist collapse.** Assume the reader optimizes: a
+## Command sequences resist collapse
+
+Whatever a session hands to another reader — a prompt for a Refiner,
+a goal note, a procedure in the knowledge tree — states requirements
+and leaves the how to the reader. But **executable steps MUST resist
+collapse.** Assume the reader optimizes: a
 multi-step command sequence will be collapsed, reordered, or trimmed
 unless told why not. A step is **load-bearing** when collapsing,
 merging, reordering, or dropping it would change the end state or side
@@ -227,7 +262,7 @@ with the concrete failure the ordering prevents; where feasible,
 authors SHOULD prefer a form that stays correct under collapse
 (cwd-robust, idempotent) over relying on the marker. The rule binds
 **any command sequence a session emits — its own interactive shell
-chains included**, not only sequences authored into briefs or injected
+chains included**, not only sequences written into notes or injected
 into agents; the canonical footgun is chaining state-reads after a
 teardown step whose side effect (cwd removal, ref deletion) the
 trailing steps depend on. A behavior-identical collapse needs no marker
@@ -250,39 +285,45 @@ profile is the one hard lever a spawner has. And know the boundary's
 shape: worktree isolation stops a Refiner's *git* commands from
 reaching the main checkout; it does not stop a file write there
 (verified 2026-10-28 in Claude Code, local sandbox and cloud VM alike;
-other harnesses unverified). Briefs for worktree Refiners MUST state
-"write only under your worktree"; a consumer MAY enforce it with a
-pre-tool hook.
+other harnesses unverified). The prompt given to a worktree Refiner
+MUST state "write only under your worktree"; a consumer MAY enforce it
+with a pre-tool hook. A Refiner's worktree branches from the
+**remote** default branch by default (verified 2026-10-28 in Claude
+Code: a local repo four commits ahead of origin spawned a Refiner
+that could not see them): a consumer worked on from a local checkout
+MUST either set the harness to branch from the local HEAD (Claude
+Code: `worktree.baseRef: "head"`) or push before spawning.
 
 ## Self-assessment before hand-back
 
-After implementing a brief — before handing back or committing the
-last of it — the implementer MUST **re-walk the steps it actually
-took** against this SPEC, the consumer profile and the consumer's
-committed conventions, and MUST **report the result explicitly** in a
-findings tape of its own: every deviation, judgment call, improvisation
-or latitude exercised — and "no deviations" stated, never implied.
-
-## The reviewer
-
-A review is worth what its independence is worth. The reviewer MUST be
-a **fresh context** — a read-only Refiner, a second session, or another
-model — given the brief and the diff and **not** Mark's reasoning or
-conclusion. A cross-model review is REQUIRED only when the brief calls
-for it; the consumer profile says when briefs do. Its findings MUST be
-committed on the branch as data; Mark MUST verify them (Rule 6) and
-decide. A reviewer that cannot commit MUST either write the file or
-return its text for Mark to write, and Mark MUST commit it, both named
-in the attribution.
+After building what it was given (a plan, a goal, a prompt) — before
+handing back or committing the last of it — the implementer MUST
+**re-walk the steps it actually took** against this SPEC, the consumer
+profile and the consumer's committed conventions, and MUST **report
+the result explicitly**: every deviation, judgment call, improvisation
+or latitude exercised — and "no deviations" stated, never implied. The
+report goes to whoever gave the work and is written where the profile
+says (the goal in hand, where there is one, to be folded with the
+rest when the goal closes); a deviation said only in chat is a relay
+(Rule 2), while "no deviations" is stated at hand-back and needs no
+note. It is the implementer's own account and nothing more: a
+claim to be checked, never a substitute for the gate or a review
+(Rule 6). A deviation is reported even when the implementer has
+already put it right, and a correction that goes beyond what was
+asked waits for Devon's ask (Rule 1).
 
 ## Refuse by handing back, never silently
 
-If verification refutes a claim in a brief, a cited location no
-longer matches the tree, or a precondition fails, the implementer
-**MUST NOT apply the bad part** and **MUST NOT silently comply or
-silently deviate**: it MUST write findings stating what is verified vs
-wrong, with the corrected mechanism, and stop. Mark revises the brief
-on Devon's trigger; the work resumes from the record.
+If verification refutes a claim in what a session was given to work
+from (a plan, a goal note, a prompt), a cited location no longer
+matches the tree, or a precondition fails, the session **MUST NOT
+apply the bad part** and **MUST NOT silently comply or silently
+deviate**: it MUST state what is verified vs wrong, with the corrected
+mechanism — in the note it was working from, where there is one and
+it may write there, and to whoever gave it the work (Devon; for a Refiner, its spawner) — and
+stop. It MUST NOT correct the source and carry on by itself: the
+source is corrected on Devon's word, and the work resumes from the
+corrected text.
 
 ## Session memory hygiene
 
@@ -291,22 +332,24 @@ Devon. Two rules keep it honest:
 
 - **Transient repo state expires.** A memory describing a *state* — a
   deferral, a pending decision, "X is not yet done" — MUST be
-  **re-verified** against the main branch and the episodes index before
-  acting on it, never recalled as current fact. When re-verification
+  **re-verified** against the main branch, the open-work register and
+  the goal in hand before acting on it, never recalled as current fact. When re-verification
   shows the state has moved, the session MUST update or delete the
   memory in the same turn.
 - **Memory is not a task ledger.** Pending or deferred work MUST live
-  **in the repo** — a pending episode, or a knowledge note marked
-  "unimplemented" / "decision needed" — where every session *and Devon*
+  **in the repo** — the open-work register in the knowledge tree, each
+  item marked "unimplemented" or "decision needed", or, for the goal
+  in hand, the goal tree's own open items — where every session *and Devon*
   can see, audit and re-prioritize it. A memory MAY hold at most a
   *pointer* to repo-documented work plus private lessons about how to
   do it; it MUST NOT be the only place a to-do exists. An invisible
-  queue rots (rule above) and tempts self-initiated work (Rule 1).
+  queue rots (rule above) and tempts work nobody asked for.
 
 ## Lanes
 
 The law does not say where a session runs. A consumer's profile MUST
-declare each lane it uses with three facts: its **boundary** (what
+declare each lane it uses (profile contract, "Lanes"), starting with
+three facts: its **boundary** (what
 stops a session mechanically — a VM, a container, a per-command
 sandbox), its **reach** (what the lane alone can do — credentials, a
 browser, the other model), and **how Rule 4 is enforced there**. Three
@@ -316,141 +359,193 @@ nothing of the user's is present), a container with its own clone, and
 a per-command sandbox on the user's machine (the file tools of the
 harness run outside it — the threat model there is accidents, not
 adversaries, and tool profiles and deny-rules are the guards). A
-session in any lane reaches the record the same way: the clone.
+session in any lane reaches the record the same way: the clone. Two
+sessions on one working copy share one HEAD — a checkout, reset or
+merge by one moves the other's ground — so wherever two sessions can
+be on one working copy at once, in one lane or across two, the
+profile MUST say how they are kept apart.
 
-<!-- ═══ source: conventions/episodes.md ═══ -->
+<!-- ═══ source: conventions/trees.md ═══ -->
 
-# Episodes — the unit of work and its record
+# The trees — knowledge, vision, the goal
 
-An **episode** is one unit of asked work, end to end: Devon approves
-a plan → the plan becomes a **brief** → Refiners (or Mark) implement
-on a branch → the gate runs → a reviewer writes **findings** → fixes →
-Devon authorizes → Mark integrates. *The episode is the branch.* Its
-record is a directory of **tapes** — single-author, provenance-headed
-markdown files — that stays in the repo after the merge. Severance's
-tapes were erased after viewing; Unsevered keeps them: that is the
-whole difference, and the point.
+A consumer's documentation lives in **trees**: directories of OKF notes
+at the repo root, one per kind of statement. **The path says what a
+statement is**: a reader, a search hit, or a session holding a single
+sentence can tell from the path whether it is reading a fact, a
+direction, or work in progress. The path is the first marker, not the
+only one: the two trees whose sentences are not facts also carry a
+notice in every note (below), for the reader who does not know what
+the path means.
 
-## Where episodes live
+| Tree | Default path | A statement under it is | Kept |
+|---|---|---|---|
+| **knowledge** | `knowledge/` | true now — what is already done | always |
+| **vision** | `vision/` | aspirational — where the project may go | when the consumer wants one |
+| **the goal** | `the-goal/` | decided and not built yet — on its way to being true | when the consumer wants one |
 
-Episodes MUST live at `episodes/<date>-<topic>/` at the repo root —
-**beside** the knowledge tree (the consumer's directory of concept
-notes, e.g. `knowledge/`), and MUST NOT be placed inside it: the
-knowledge tree holds what is currently true; episodes hold what
-happened. The directory MUST have its own `index.md` (draft, then
-pending, then merged) and is **not** loaded into sessions by default
-— it is consulted on demand ("why did X change?") and at session start,
-to list the pending episodes. Date and topic are the identity; there is
-no numbering, no seasons, no arcs.
+Every consumer MUST keep a knowledge tree; the vision tree and the goal
+tree are OPTIONAL. The consumer's profile names the path of each tree
+it keeps (profile contract, "Trees"). The three kinds MUST NOT share a
+directory, and a tree MUST NOT be nested inside another: the path is
+the one marker a sentence still carries when it is read out of
+context, away from its note's notice.
 
-## Tapes and their frontmatter
+## The format (OKF)
 
-Every tape MUST be OKF: a markdown file with YAML frontmatter.
-REQUIRED fields:
+Every note in every tree MUST be OKF: a markdown file headed by YAML
+frontmatter that carries a `type`. Notes SHOULD also carry `title`,
+`description`, `tags` and `timestamp`. The frontmatter MUST parse as
+valid YAML: a value that contains `: ` or ` #`, or that begins with a
+quote or another YAML indicator, MUST be written as one double-quoted
+scalar with inner `"` escaped as `\"`. An unquoted `: ` reads as a
+nested mapping and the note fails to render wherever it is read.
+
+- **One concept per file; the path is its identity.** A note that
+  grows a second concept is split.
+- **`index.md` is reserved** in every directory: an overview that
+  lists only notes that exist. A tree's root `index.md` is its entry
+  point. An index in the vision or goal tree says which notes exist
+  and carries its tree's notice (below); it makes no other claim.
+- **Plain relative markdown links** between notes form the graph (the
+  paths convention applies: no absolute or user-specific path).
+- **Types.** The knowledge tree uses `Concept`, `Reference`, `Index`,
+  `Convention` and `Register`; the vision tree uses `Vision`; the goal
+  tree uses `Goal`. An `index.md` is `Index` in every tree. A goal
+  tree's own rules MAY sit in it as one `Convention` note, the single
+  exception to what the path means: it is in force, and says so at
+  its top. Each type has its voice (epistemic-voice
+  convention). A consumer MAY add types; its profile MUST name each
+  one and the voice it takes.
+
+## The knowledge tree — what is true now
+
+The knowledge tree holds **what is currently true**: what is built,
+what is in force, what was verified. It is always true because it
+describes only what is already done.
+
+- **A note is rewritten when the fact changes.** The change that makes
+  a sentence in the tree false MUST correct that sentence. A stale
+  note is worse than a missing one: it is read as fact.
+- **History does not live in the notes.** What happened and what was
+  learned go to dated `Register` notes, whose entries are not
+  rewritten (an open item is the exception: it is kept current until
+  it closes); a
+  removed design goes to a trace note (trace-notes convention), which
+  is a true statement about something that no longer exists.
+- **Nothing unbuilt is stated as built.** Work that is known and not
+  done appears in the tree only as an explicitly marked open item in
+  the **open-work register** — a `Register` note the profile names
+  (constitution, "Session memory hygiene"): a true statement that
+  something is pending, never a description of it as if it existed.
+- **Evidence travels with the claim.** A note says where a fact comes
+  from (a file, a command and its output, a commit); what was not
+  checked MUST be labeled *unverified* until a probe retires the label
+  (Rule 6).
+
+## The vision tree — where the project may go
+
+The vision tree is **always aspirational**. No sentence in it states a
+present reality, and none has to be grounded in a capacity that is
+already implemented: it is the place where Devon steers the future.
+
+- **A compass, not a specification.** A session SHOULD consult the
+  vision when it recommends or weighs a trade-off, and say so when a
+  choice would go against it or when something found in the repo
+  suggests revising it.
+- **It is never evidence.** A session MUST NOT cite a vision note as a
+  statement of what is built; what is built is probed (Rule 3).
+- **It authorizes nothing.** A session MUST NOT start work because the
+  vision describes it. When Devon asks for something the vision
+  describes, the prose there is a sketch: the session proposes a
+  concrete design and confirms it before building.
+- **Every note carries the notice.** Each note in the vision tree —
+  its `index.md` included; an image or other asset is not a note —
+  MUST open, directly under its title, with
+  a prominent notice addressed to whoever lands on it by accident:
+  the note is aspirational; nothing in it is a statement of what
+  exists; nothing in it is an instruction to build. The path is not
+  enough: a session reaches a note through a search hit or a link and
+  reads it without having read this convention, and a notice in the
+  tree's index does not travel with the file.
+- **Built things are linked, not restated.** Where a vision note
+  refers to something that is built, it links to the knowledge note.
+
+## The goal tree — what is being made true
+
+The goal tree holds **one goal** at a time in any one checkout: a
+piece of work that is decided and not built — its purpose, its target outcome, the decisions taken with
+their reasons, and what is still open. A goal is how an idea moves
+from the vision into the truth of the knowledge tree: by being
+implemented. Not every goal comes from the vision — day-to-day work
+such as fixing a bug has no entry there and needs none — and not
+every piece of work needs a goal tree: the profile says when one is
+opened.
+
+- **Decided, not true.** A session MUST NOT cite a goal note as a
+  statement of what is built. Each note in the goal tree — filled or
+  template, its `index.md` included, the tree's `Convention` note
+  excepted — MUST open, directly under its
+  title, with a prominent notice saying what it is: a goal being
+  built, or a template that holds no goal; in either case not a
+  record of what exists, with a pointer to the knowledge tree for
+  what is true now.
+- **A goal carries its trigger.** A goal MUST quote, with its date,
+  Devon's instruction that asked for it, in the note that states its
+  purpose; when a later instruction asks for it to be built, the
+  session that receives it adds that quote. One instruction that asks
+  for both is one quote. The quote is a record, not a licence: it
+  shows that the goal was asked for and what was asked — an ask to
+  open or discuss a goal is not an ask to build it — and a session
+  that finds a goal in the clone still builds only on Devon's ask to
+  it (Rule 1). A goal with no quoted ask MUST NOT be built from and
+  MUST be shown to Devon. A spawned agent works from its spawner's
+  prompt, and the spawner answers for the ask. A template holds no
+  goal and needs no quote.
+- **A goal is transient.** When it is built, or dropped on Devon's
+  word, what became
+  true MUST be folded into the knowledge tree — rulings, open items
+  and lessons into their `Register` notes — and the goal MUST be
+  removed from the tree. A finished goal MUST NOT stay behind as a
+  standing specification; between goals the tree holds at most a
+  template.
+- **The vision follows.** When a goal realizes something the vision
+  describes, the vision note SHOULD be updated so it no longer
+  presents as an aspiration what is now a fact.
+- **Provenance is kept apart.** A decision of Devon's is quoted with
+  its date; anything else says whose reasoning it is.
+- **The mechanics are the profile's.** How a goal is opened,
+  discussed, built and closed — on which branch, by whom, behind which
+  checks — is workflow, and this convention does not rule on it.
+- **The default path is `the-goal/`**, written without a leading
+  slash, so that it is not read as a harness's `/goal` command.
+
+## How the trees relate
 
 ```
-type: Brief | Findings
-title:
-description:
-timestamp:    date written
-session:      lane + harness (e.g. "web lane, Claude Code")
-model:        the model id that wrote it
-trigger:      Devon's instruction, quoted or tightly paraphrased, with its date
-branch:       the episode branch (or the main branch, in a plain lane)
-status:       draft | pending | merged      (briefs only)
-reviewer:     who reviewed — a Refiner, a session, another model   (findings only)
+vision/ ── Devon picks an idea ──► the-goal/ ── built, then folded ──► knowledge/
+           a fix, a chore, any other ask ──────────────────────────► knowledge/
 ```
 
-The frontmatter MUST parse as valid YAML: a value that contains `: ` or
-` #`, or that begins with a quote or another YAML indicator, MUST be
-written as one double-quoted scalar with inner `"` escaped as `\"` — a
-`trigger` is usually such a value
-(`trigger: "\"do X\" (Devon, 2026-10-28)"`). An unquoted `: ` reads as
-a nested mapping and the tape fails to render wherever it is vendored.
+- **One direction.** Statements move toward the knowledge tree, and
+  only by being made true. Nothing is copied from the vision or from a
+  goal into the knowledge tree ahead of the work.
+- **Links.** A goal note MAY link into the knowledge and vision trees.
+  Notes in the knowledge and vision trees MUST NOT link to a note a
+  goal added: such a link presents the goal as something that exists,
+  and it dies when the goal closes.
+- **One home per statement.** A sentence lives in one tree; when its
+  status changes it is rewritten in its new tree and removed from, or
+  corrected in, the old one.
 
-Single writer: each tape MUST have one author; a reply MUST be a new
-tape. A tape lacking a valid `trigger` is a violation — the next
-session MUST NOT act on it and MUST surface it to Devon.
+## Why
 
-## The brief (`brief.md`)
-
-The brief is a **derived artifact**: the plan Devon approved, wrapped
-in frontmatter, which MUST be committed as the branch's **first
-commit**. By default, harness plan files live outside the repo and
-carry no episode frontmatter; the brief is how a plan enters the
-record, and the only way a plan crosses lanes.
-
-A brief states **requirements, constraints, the decisions already
-taken and why, and the acceptance checks** — not the solution. The
-implementer has leeway, except where mechanics are load-bearing: there
-the brief MUST prescribe verbatim and mark the steps (see the
-constitution's resist-collapse rule), and for prose edits where Mark
-is the author the brief MAY carry the exact text. Unverified claims
-MUST be labeled and the labels kept through the work. Work for several
-Refiners MUST be **partitioned by disjoint file sets**; cross-cutting
-changes MUST stay on one branch under one Refiner.
-
-## Findings (`findings.md`, one tape per author)
-
-The evidence tapes: the reviewer's verdict, and the implementer's
-self-assessment (every deviation from the brief stated explicitly —
-"no deviations" is stated, never implied). Each author MUST write its
-own tape — `findings.md` when there is one, otherwise `findings-self.md`
-for the implementer's self-assessment and `findings-<reviewer>.md`
-for each reviewer — MUST NOT share a tape, and MUST commit it **on the
-branch** (when the reviewer cannot commit — a read-only session,
-another harness, another model — it MUST either write the file or
-return the tape's text for Mark to write, and Mark MUST commit it with
-both named in the attribution trailers). Findings are data: Mark MUST
-verify their citations before acting on them.
-
-## Status and closure
-
-`status` lives in the brief: **`draft`** — planning paused for longer
-than a session, the brief committed so another lane can resume;
-**`pending`** — open; **`merged`** — closed by the integration. An open
-branch holding a brief and no merge *is* a pending episode; nothing
-else needs to be checked to know work is in flight.
-
-## Integration: a plain merge, never a squash
-
-The merge commit's message MUST carry the gate result on the exact
-merge candidate and Devon's authorization. Integration MUST use a plain
-merge (**no squash, no fast-forward**): every commit beneath the merge
-survives with its own author and `Assisted-By:` line, in order. A
-Refiner MAY tidy its own work-in-progress *before review*; the rule
-binds the integration step only. `git log --first-parent` then reads
-one line per episode; plain `git log` reads the commit grain.
-
-## Interrupted episodes
-
-Progress notes, partial findings, or a draft brief MUST be committed on
-the branch before the session ends (constitution, Rule 8). On ephemeral
-lanes uncommitted work dies with the lane — sessions MUST commit
-early, and MUST ask Devon for the push (Rule 4).
-
-## Harness settings the convention depends on
-
-- Refiners' worktrees branch from the **remote** default branch by
-  default (verified 2026-10-28 in Claude Code: a local repo four
-  commits ahead of origin spawned a Refiner that could not see them;
-  Antigravity's `Workspace: branch` is documented as branching from
-  HEAD — unverified). Consumers worked on from a local checkout MUST
-  either set Claude Code's `worktree.baseRef: "head"` in project
-  settings or push before spawning.
-- Worktree isolation is a **git** boundary, not a write boundary
-  (verified 2026-10-28 in Claude Code, in both the sandboxed local lane
-  and the cloud VM; other harnesses unverified): the harness refuses
-  git commands aimed at the main checkout, but a plain file write into
-  it succeeds. Briefs for worktree Refiners MUST say "write only
-  under your worktree"; a consumer MAY mechanize that with a pre-tool
-  hook.
-- A Refiner's worktree branch MUST be folded into the episode branch by
-  Mark with a plain merge (or the Refiner MAY commit on the episode
-  branch directly when it is the only implementer). The last commit
-  on the branch before integration MUST flip the brief to `status:
-  merged` and move the index entry, so the merge commit carries the
-  closed record; in a plain lane the closing commit MUST do both.
+Sessions wake with no memory and read paragraphs out of context. A
+description of something unbuilt, read as fact, produces work built on
+a capacity that does not exist; a wish, read as an instruction,
+produces work nobody asked for. Keeping the three kinds of statement
+in three places makes the status of a sentence a property of its
+path, which neither a reader nor a search can lose.
 
 <!-- ═══ source: conventions/git-commit-attribution.md ═══ -->
 
@@ -574,9 +669,13 @@ the rationale survives somewhere findable.
 # Learnings register — record what each step taught
 
 This workflow is an experiment (see the RECORD), and an experiment that
-doesn't record its results isn't one. The **learnings register** (in the
-RECORD, `learnings.md` upstream) holds what each step taught, for two
-audiences: Devon, and the eventual public write-up.
+doesn't record its results isn't one. The **learnings register** holds
+what each step taught, for two audiences: Devon, and the eventual
+public write-up. A consumer keeps its register as a `Register` note in
+its knowledge tree (the experiment's own is in the RECORD,
+`learnings.md` upstream), and MAY keep further registers beside it —
+for instance one for what the work taught about the program being
+built, which stays in the consumer.
 
 This convention is the forward-looking sibling of trace-notes-on-removal:
 trace notes preserve the *why* of what was removed; the learnings
@@ -677,12 +776,18 @@ to humans and sessions alike:
   contain `0` unquoted ALL-CAPS RFC 2119 keywords (`0` `MUST` / `SHALL`)
   and SHOULD avoid lowercase normative `"must"` and `"shall"` so
   aspirational notes never impersonate ratified specifications or invite
-  untriggered work (constitution, Rule 1).
+  work nobody asked for.
 
-Episode tapes (`type: Brief | Findings`) follow the episodes convention:
-a brief states one authorized episode's requirements and acceptance
-checks without overriding committed `Convention` law, and findings
-report dated verification evidence.
+- **`Goal`** (where a consumer keeps a goal tree beside its knowledge
+  tree) — **the voice of something decided and not built**: the target
+  outcome MUST be stated as what will be true once the goal is
+  reached — in the future or the conditional — and MUST NOT be stated
+  as a bare present-tense fact, which out of context reads as a
+  `Concept`; decisions carry quoted, dated provenance. `Goal` files MUST contain
+  `0` unquoted ALL-CAPS RFC 2119 keywords; the binding rules of a goal
+  tree live in a `Convention` note.
+
+The trees these types live in are defined in the trees convention.
 
 ## Why
 
@@ -707,12 +812,36 @@ this SPEC, answering the questions this law deliberately leaves open.
 An adoption without a complete profile is visibly incomplete. REQUIRED
 sections:
 
+## Scope
+
+Which parts of this SPEC the project narrows, adapts or adds to — one
+row per part (a numbered rule, a named section of the constitution,
+or a convention), with its status. A part the profile does not list is in
+force whole. Every narrowing or adaptation MUST be Devon's ruling,
+quoted with its date: a session's reading of the law changes nothing.
+Where the SPEC is not loaded whole into sessions, each part in force
+MUST be named here so a session knows to open it. The core
+(constitution, "The core") MUST NOT be narrowed, nor adapted into
+something weaker; a row MAY say how a core rule is enforced or
+tightened in the project. A part that is
+not in use is named with that status and nothing more — the profile
+MUST NOT describe it, because a description of a rule that is not in
+force is read as the rule. The project's own conventions (the ones
+this SPEC does not contain) are listed here too, each marked as the
+project's own.
+
 ## Gate
 
-The command(s) every integration MUST pass, with explicit pass
-criteria (e.g. Cold Harbor: `make test` — every assertion PASS, 0
-FAIL). Mark MUST run it on the exact merge candidate; nothing merges
-without it.
+The command(s) an integration MUST pass, with explicit pass criteria
+(e.g. Cold Harbor: `make test` — every assertion PASS, 0 FAIL). The
+gate MUST be run on the exact merge candidate; nothing it covers
+reaches the main branch or is published without it. The section says which changes each command
+covers: every change that can alter what the project builds, runs or
+ships MUST be covered, and a kind of change that has no gate
+(documentation that is neither shipped nor loaded into sessions as
+instructions, for instance) is named as such, not left to inference. It says where the gate runs (a lane, a
+continuous-integration service) and which lanes cannot run it,
+lacking a toolchain or a browser.
 
 ## Lanes
 
@@ -728,33 +857,54 @@ One entry per lane the project is worked on from. Each entry MUST name:
 - **the harness profile** — the file the harness auto-loads this law
   from (`CLAUDE.md`, `AGENTS.md`, …), its hook file, and any sandbox
   grants the lane needs; plus the setting that branches Refiners from
-  the local HEAD where the lane works on a local checkout.
+  the local HEAD where the lane works on a local checkout;
+- **the checkout** — whether the lane has a clone of its own or shares
+  a working copy with another lane, and, where it shares one, how
+  concurrent sessions are kept apart.
 
 Lanes are declaration-only: profiles MUST name them by their technical
 kind.
 
-## Episode mechanics
+## Trees
 
-Where briefs land (the `episodes/` root is fixed by the convention;
-say what else the project expects in a brief — e.g. the acceptance
-checks it must list); in which lane and how the gate is run on the
-merge candidate (and which lanes cannot run it, lacking a toolchain
-or a browser); which lane integrates and how (plain merge on the main
-branch, or a plain-lane commit that closes the episode); any
-project-specific preconditions a session must probe before building
-on the main checkout, each with its failure action (STOP and hand
-back).
+Where the knowledge tree lives and which file is its entry point;
+which note is the open-work register; whether the project keeps a
+vision tree and a goal tree, and the path of each. For a goal tree, the section MUST say when a goal is opened
+and how it is closed (where the goal is written, who builds it, what
+is folded and when the tree is cleared). Any document `type` the
+project adds to the ones the trees convention names MUST be listed
+here with its voice.
+
+## How work reaches the main branch
+
+This law does not rule on how work is planned and built; the profile
+does. The section MUST say: how a piece of work is asked for and
+where its plan is written; on which branch it is built and by whom,
+and, where several agents build in parallel, how their writes are
+kept from colliding;
+when a session may commit (Rule 4 governs the push in every case);
+where the implementer's self-assessment is written (unless Scope
+marks that rule not in use);
+who integrates and how (a merge on the main branch, a pull request
+Devon merges); and any project-specific preconditions a session must
+probe before changing the tree, each with its failure action (STOP
+and tell Devon).
 
 ## Reviewer
 
-Who reviews — a read-only Refiner, a second session, another model —
-and how read-only is enforced for it (tool profile, plan mode, a deny
-rule). If the reviewer cannot commit, say how its findings reach the
-branch (it writes the file or returns its text; Mark commits, both
-attributed). The section MUST also say when a brief calls for a
-cross-model review instead of the default (e.g. changes to
-conventions or the gate, a trace-note removal, Devon's call at plan
-approval): a same-model reviewer shares Mark's blind spots.
+Whether work is reviewed before it reaches the main branch, and by
+whom — a read-only Refiner, a second session, another model — and how
+read-only is enforced for it (tool profile, plan mode, a deny rule).
+A review is worth what its independence is worth: wherever work is
+reviewed, the reviewer MUST be a fresh context given the request and
+the diff and not the author's reasoning or conclusion, and the author
+MUST check its citations before acting on them (Rule 6). For a
+project that reviews, the section MUST say where the reviewer's
+findings are written so that they reach the record (Rule 2), and when
+a
+cross-model review is called for instead of the default (e.g. changes
+to conventions or the gate, a trace-note removal, Devon's call): a
+same-model reviewer shares the author's blind spots.
 
 ## Implementation docs
 

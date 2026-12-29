@@ -2,9 +2,9 @@
 
 ![Severed → Unsevered: two walled-off sessions converge into one lineage whose episodes keep their tapes](thumbnail-diagram.svg)
 
-![release v1.1.2](https://img.shields.io/badge/release-v1.1.2-blue)
+![release v2.0.0](https://img.shields.io/badge/release-v2.0.0-blue)
 
-The Severance workflow experiment — as of 2026-11-20.
+The Severance workflow experiment — as of 2026-12-29.
 
 ## What this is
 
@@ -12,8 +12,9 @@ The Severance workflow experiment — as of 2026-11-20.
 shared repository without any of them trampling the others' work or
 acting on a stale picture of what the repository actually holds. It is
 law, not software: a constitution, a set of
-conventions, and a learnings register, built into two artifacts a
-project vendors and loads into every session.
+conventions, and a learnings register, built into two artifacts: the
+law, which a project vendors and loads into its sessions, and the
+record of the experiment, for human readers.
 
 **Continuity:** Every session ends and the next one wakes with no memory
 of it, so the repo has to carry what a user would carry in their
@@ -21,19 +22,16 @@ mind. The first form (July 2026) made that literal: two sessions, a
 host and a container, whose memories were architecturally invisible to
 each other and whose only channel was legislated. The second form,
 **Unsevered** (October 2026), keeps the premise but runs it across
-time: every unit of work leaves a brief, findings and commits, and the
-next session reads them first.
+time: what is true, where the project is going and what is being
+built are written in the repo, and the next session reads them first.
 
-**Provenance:** Continuity is only useful if what is carried says where
-it came from. An episode exists only because the user asked for it, and
-that instruction, quoted with its date, is the `trigger` in the brief's
-frontmatter, committed as the branch's first commit before any work
-begins. When the episode ends, the findings record the reviewer's
-verdict, agent or human, and the implementer's self-assessment, every
-deviation from the brief stated. Both stay under `episodes/`, not loaded by default but
-consulted on demand, so when Mark starts a later episode it can read
-not only what changed but why, and what the last reviewer already said
-about it.
+**Provenance:** Continuity is only useful if what is carried says what
+kind of statement it is and where it came from. So the repo keeps
+three trees of notes apart — what is true now, where the project may
+go, and the one goal being built — and the path alone tells a reader
+which it is holding. A fact says where it was checked; a decision of
+the user's is quoted with its date; what was not verified is labeled
+as such until a probe retires the label.
 
 **The name:** Comes from the TV show, and every mapping describes the
 real architecture; [the glossary lists each term](#glossary) and its
@@ -75,35 +73,52 @@ Three convictions and one practical motive shaped it:
 
 ## How it works
 
-In the current iteration (see Severed vs Unsevered), work happens in
-**episodes**: one unit of asked work, end to end. The user approves a
-plan; the plan becomes a brief; spawned agents implement on a branch;
-the main session runs the gate (the project's own tests and checks) and
-obtains an independent review; the user authorizes; the main session
-integrates with a plain merge. Every brief and every findings file
-stays in the repo under `episodes/`, so the next session can read why
-anything changed.
+The law covers how sessions keep, read and act on the record. It does
+not say how work is built: each project states that in its own
+profile. Until December 2026 the law did prescribe a build workflow,
+in *episodes* (plan, brief, branch, gate, review, merge). A second
+project adopted the law for its record only and built its own way,
+and the unused half kept misleading the sessions that read it, so the
+episode flow was retired; `episodic-era.md` keeps its trace.
+
+The record lives in three trees:
 
 ```mermaid
 ---
-title: "An episode: the user authorizes twice, and every tape stays in the repo"
+title: "Three trees: a statement moves toward knowledge only by being made true"
 ---
 flowchart LR
-    A["<b>Devon</b><br/>approves a plan"] --> B["<b>Brief</b><br/>written to the repo"]
-    B --> C["<b>Refiners</b><br/>work on a branch"]
-    C --> D["<b>Mark</b><br/>runs gate + review"]
-    D --> E["<b>Devon</b><br/>authorizes"]
-    E --> F["<b>Mark</b><br/>merges, plain"]
-    D -- "fails: fix and resubmit" --> C
-    classDef user fill:#0969da1f,stroke:#0969da,stroke-width:2px
-    class A,E user
+    V["<b>vision/</b><br/>where the project may go<br/><i>always aspirational</i>"] -- "Devon picks an idea" --> G["<b>the-goal/</b><br/>one goal, decided<br/><i>not built yet</i>"]
+    G -- "built, then folded" --> K["<b>knowledge/</b><br/>what is true now<br/><i>already done</i>"]
+    W["a fix, a chore,<br/>any other ask"] --> K
+    classDef truth fill:#0969da1f,stroke:#0969da,stroke-width:2px
+    class K truth
 ```
 
-The two highlighted steps are the user's: nothing starts without an
-approved plan and nothing lands without an authorization. Brief and
-findings are the tapes; both stay under `episodes/`, so the next
-session reads why anything changed. Devon, Mark, Refiners and
-tapes are [explained in the glossary below](#glossary).
+- **`knowledge/`** holds what is currently true, and is always true
+  because it describes only what is already done. Every project keeps
+  one.
+- **`vision/`** is always aspirational: no sentence in it states a
+  present reality or has to rest on something already implemented. It
+  steers; it is never evidence and it authorizes no work. Every note
+  in it opens with a notice saying so, for the session that lands on
+  it by accident.
+- **`the-goal/`** holds one goal that is decided and not built. It is
+  how an idea moves from the vision into the knowledge tree, by being
+  implemented. Not every goal comes from the vision (a bug fix has no
+  entry there). When the goal is built, what became true is folded
+  into the knowledge tree and the goal is removed.
+
+Around the trees sit the rules that bind every session, a core that no
+project's profile can narrow: work starts only because the user asked
+for it; the record in tracked files is the only channel between
+sessions; state is probed, not assumed; push and anything that cannot
+be taken back needs the user's authorization; a check is evidence only
+when run on the exact candidate; scratch stays out of the shared tree;
+state is written before a session stops; private memory is never the
+only place a to-do lives; a claim that was not checked stays labeled
+as unverified; and the knowledge tree states only what is true. Devon, Mark and Refiners are
+[explained in the glossary below](#glossary).
 
 The cast has three roles. **Devon** is the user, the only participant
 whose memory is continuous and the sole authorizer. **Mark** is the
@@ -117,15 +132,16 @@ The repo keeps two kinds of text apart:
 | Artifact | Built from | Who reads it |
 | --- | --- | --- |
 | `SEVERANCE.md` (the SPEC) | preamble, constitution, conventions, profile contract | consumer sessions, loaded into every session's context |
-| `RECORD.md` | conceit, prior art, learnings register, migration record | humans and the eventual write-up; never loaded into sessions |
+| `RECORD.md` | conceit, prior art, learnings register, migration record, traces of the retired forms | humans and the eventual write-up; never loaded into sessions |
 
 The split rule: if a future session must obey it, it is SPEC; if it
 explains how the project got here, it is RECORD. Both are built by
 `make release` from small source files per a `MANIFEST`; `make check`
 proves the committed artifacts equal a fresh rebuild. A consumer
 project vendors the SPEC as a file, writes a `profile.md` answering the
-contract's questions (its gate, its lanes, its reviewer tier), and
-loads both through its harness's auto-loaded configuration.
+contract's questions (what it narrows, its gate, its lanes, its trees,
+how work reaches its main branch, its reviewer), and loads both
+through its harness's auto-loaded configuration.
 
 The law is vendor-neutral. It assumes only sessions that read a repo,
 hold private memory, load configured context, and can spawn agents; it
@@ -181,14 +197,19 @@ not bind; only mechanism does.
 
 ## Current status
 
-As of 2026-11-20 the repo is at **v1.1.2**, the fifth release of the
-Unsevered form; 54 commits and 12 release tags since the founding commit
-of 2026-07-08. One consumer project (Teppan) has run both forms of the
-workflow; the SPEC has been loaded into Claude Code and Antigravity
-sessions across three kinds of lane.
+As of 2026-12-29 the repo is at **v2.0.0**, the sixth release of the
+Unsevered form and the first without a prescribed build workflow; 55
+commits and 13 release tags since the founding commit of 2026-07-08.
+Two projects have used the law. The first (Teppan) ran the severed
+form and then the episode flow, and stays on its pinned copy until it
+moves to this release. The second adopted the law for its record only
+and builds its own way; this release is shaped by that adoption. The
+SPEC has been used with Claude Code and Antigravity sessions across
+three kinds of lane.
 
 | Date | Release | What changed |
 | --- | --- | --- |
+| 2026-12-29 | v2.0.0 | the episode flow retired from the law; the knowledge, vision and goal trees defined; a core no profile can narrow; how work is built left to each project's profile |
 | 2026-11-20 | v1.1.2 | a retroactive review of the v1.1.0 keyword pass: five more rules restored; the guard on a rule's force runs both ways; cross-model review only when the brief calls for it |
 | 2026-11-20 | v1.1.1 | three rules softened by the v1.1.0 keyword pass restored to their original force |
 | 2026-11-19 | v1.1.0 | RFC 2119 + RFC 8174 modal keywords in the SPEC; epistemic voice by OKF document type |
@@ -199,12 +220,15 @@ sessions across three kinds of lane.
 | 2026-07-09 | v0.1.0 | the law generalized out of the first consumer: first real SPEC and RECORD |
 
 In this repo the law is cargo: it is built and shipped to consumers,
-not run here, so the migration was not itself an episode under the law.
-It was reviewed by a fresh-context agent and by a second model
-(Antigravity), with the three findings files kept in
-`episodes/2026-10-28-law-rewrite/`.
+not run here. The migration to Unsevered was reviewed by a
+fresh-context agent and by a second model (Antigravity), with the
+three findings files kept in `episodes/2026-10-28-law-rewrite/`.
 
 Open, in rough order of weight:
+
+- The SPEC stands at about 7,800 words, over the size it was budgeted
+  to load at; the loaded measurement is still pending.
+- The first consumer is still on v1.0.1 and the episode flow.
 
 - 35 register candidates await ruling; a consolidation into seven
   entries is proposed in `NOTES.md`.
@@ -229,15 +253,14 @@ mainly as funny inherited labels.
 | Devon | The user: the only participant with continuous memory, and the sole authorizer | Mark's sister, who is not severed and remembers everything |
 | Mark | The main session, restored from the record at every start | Mark Scout, the severed protagonist, whose work self begins every shift knowing nothing of the outside |
 | Refiners | Spawned agents, each provisioned for one piece of work, then torn down | Workers in Macrodata Refinement, Mark's department, who do the work without knowing what it is for |
-| Tapes | Briefs and findings files kept under `episodes/` (`brief.md`, `findings-<author>.md`) | Recorded hand-offs: the brief is the episode's spec, read by the implementing agent; the findings are the reviewer's report, read by Mark to judge where the episode stands |
 
 ## Reading guide
 
 | Want to | Open |
 | --- | --- |
 | Adopt the workflow in a project | `SEVERANCE.md`, then `profile-contract.md` for the questions your `profile.md` must answer |
-| Understand why it is shaped this way | `RECORD.md`, or its sources: `conceit.md`, `reintegration.md`, `severed-era.md` |
-| See what the experiment found | `learnings.md` (the register) and `episodes/` (briefs and findings) |
+| Understand why it is shaped this way | `RECORD.md`, or its sources: `conceit.md`, `reintegration.md`, `severed-era.md`, `episodic-era.md` |
+| See what the experiment found | `learnings.md` (the register) and `episodes/` (the briefs and findings of the two changes reviewed while the episode flow was law) |
 | Understand the packaging and release design | `DESIGN.md`, `MANIFEST`, `Makefile` |
 | Contribute to this repo | `CLAUDE.md` (its session rules) and `NOTES.md` (open items) |
 

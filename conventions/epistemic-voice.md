@@ -44,12 +44,18 @@ to humans and sessions alike:
   contain `0` unquoted ALL-CAPS RFC 2119 keywords (`0` `MUST` / `SHALL`)
   and SHOULD avoid lowercase normative `"must"` and `"shall"` so
   aspirational notes never impersonate ratified specifications or invite
-  untriggered work (constitution, Rule 1).
+  work nobody asked for.
 
-Episode tapes (`type: Brief | Findings`) follow the episodes convention:
-a brief states one authorized episode's requirements and acceptance
-checks without overriding committed `Convention` law, and findings
-report dated verification evidence.
+- **`Goal`** (where a consumer keeps a goal tree beside its knowledge
+  tree) — **the voice of something decided and not built**: the target
+  outcome MUST be stated as what will be true once the goal is
+  reached — in the future or the conditional — and MUST NOT be stated
+  as a bare present-tense fact, which out of context reads as a
+  `Concept`; decisions carry quoted, dated provenance. `Goal` files MUST contain
+  `0` unquoted ALL-CAPS RFC 2119 keywords; the binding rules of a goal
+  tree live in a `Convention` note.
+
+The trees these types live in are defined in the trees convention.
 
 ## Why
 

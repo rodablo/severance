@@ -1,9 +1,13 @@
 # Learnings register — record what each step taught
 
 This workflow is an experiment (see the RECORD), and an experiment that
-doesn't record its results isn't one. The **learnings register** (in the
-RECORD, `learnings.md` upstream) holds what each step taught, for two
-audiences: Devon, and the eventual public write-up.
+doesn't record its results isn't one. The **learnings register** holds
+what each step taught, for two audiences: Devon, and the eventual
+public write-up. A consumer keeps its register as a `Register` note in
+its knowledge tree (the experiment's own is in the RECORD,
+`learnings.md` upstream), and MAY keep further registers beside it —
+for instance one for what the work taught about the program being
+built, which stays in the consumer.
 
 This convention is the forward-looking sibling of trace-notes-on-removal:
 trace notes preserve the *why* of what was removed; the learnings

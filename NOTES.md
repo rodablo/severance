@@ -119,19 +119,136 @@ replaced by one-line pointers when they do.
   finding). By that test the five restorations hold, and F6 and F8,
   left as `SHOULD`, are defaults.
 
+## Graduated (next release — the trees)
+
+- **The knowledge tree was assumed, never defined** (raised by Devon,
+  2026-12-29, from the second consumer's partial adoption) → new
+  source `conventions/trees.md`: the knowledge tree (what is true now,
+  kept by every consumer), the vision tree (always aspirational) and
+  the goal tree (one goal, decided and not built, folded into the
+  knowledge tree when it is built), with the OKF format rules and the
+  relation between the three. Until now the SPEC named the knowledge
+  tree six times in passing and defined it only in an aside of the
+  episodes convention; the vision tree had one clause in the
+  epistemic-voice convention; the goal tree was not mentioned.
+  Wired in: MANIFEST (after the constitution), a `Goal` voice in
+  `conventions/epistemic-voice.md`, a "Trees" section in
+  `profile-contract.md`, an adoption step in `preamble.md`, and the
+  episodes convention's aside reduced to a pointer. The vision and
+  goal trees are generalized from the second consumer's own
+  conventions; the goal tree's mechanics (branch, builder, checks)
+  stay in the profile.
+
+## Graduated (next release — the episode flow retired)
+
+- **The episode flow leaves the law** (Devon's ruling, 2026-12-29,
+  from the second consumer's partial adoption: the unused half of a
+  whole-law document kept misleading the sessions that read it) →
+  `conventions/episodes.md` removed; `constitution.md` loses Rule 5
+  (number not reused), the episode flow and the reviewer section
+  (self-assessment went too and was restored, below); Rule 1 is kept as "all work is user-triggered",
+  without the brief and the `trigger` field; and Rules 2, 3, 6, 8, the resist-collapse
+  rule, refusal by handing back and session memory hygiene are
+  reworded to stand without episode nouns; `profile-contract.md` gains
+  "Scope" and replaces "Episode mechanics" with "How work reaches the
+  main branch"; `preamble.md` drops the episode cast rows and the
+  `episodes/` adoption step. How work is planned and built is now the
+  consumer profile's business. Trace note: `episodic-era.md` (in the
+  RECORD), conditional loss, with the revisit triggers. The first
+  consumer stays on its pinned copy until it moves (Devon, same day).
+- **A core no profile can narrow** (Devon, 2026-12-29: "a small
+  minimal corpus need to be enforce to not allow going about the
+  spirit of the law") → constitution.md "The core": Rules 1, 2, 3, 4,
+  6, 7 and 8, session memory hygiene (the last two added on Devon's
+  word the same day: "add memory hygiene and rule 7 to the core"),
+  the knowledge tree stating only what is true, and the
+  separation and notices of the vision and goal trees; and the
+  labeling of unverified claims (Devon, same day: "yes, add that
+  sentence to the core, leave the rest outside" — refusal by handing
+  back, resist-collapse, epistemic voice and self-assessment stay
+  narrowable). Everything
+  else stays narrowable through the profile's Scope section. Raised
+  by the review of this change, which found Scope had no floor.
+- **Self-assessment restored, outside the core** (Devon, 2026-12-29,
+  on both reviews' finding that it was a general rule lost with the
+  flow: "yes, restore it outside the core, be sure do not collide
+  with the spirit of the law") → constitution.md "Self-assessment
+  before hand-back", worded for any work a session was given; the
+  report is written where the profile says, is a claim and not
+  evidence (Rule 6), and a deviation is reported, not repaired
+  unasked (Rule 1).
+- **A recorded trigger, on goal notes only** (Devon, 2026-12-29:
+  "yes, require it on goal notes only") → conventions/trees.md: a
+  goal quotes the instruction that asked for it, with its date; one
+  without it is not built from and is shown to Devon. The quote is a
+  record, not a standing licence (the cross-model review's third
+  pass: a rule requiring a second quoted ask to build would have
+  stopped spawned agents and one-instruction goals). This is what
+  remains of the `trigger` field of the episode files, the structural
+  test of Rule 1; day-to-day asks carry no such record.
+- **Auto-loaded files: named before the push** (Devon, 2026-12-29:
+  "yes, move the deadline to before the push") → constitution.md
+  Rule 2. A hardening, ruled as one: at v1.1.2 the deadline was
+  "before integration", which let a second lane on a pushed feature
+  branch load a changed instruction file before Devon was told (the
+  cross-model review's finding).
+- **Goal voice: future or conditional** (Devon, 2026-12-29: "yes,
+  keep the future-or-conditional voice") → conventions/epistemic-voice.md:
+  a goal's target outcome is never a bare present-tense fact, which
+  out of context reads as a `Concept`. Stricter than the second
+  consumer's practice at the time ("as what is true once the goal is
+  reached"); raised by the cross-model review.
+- **The cross-model review** (2026-12-29, a Gemini session in
+  Antigravity, read-only, on the uncommitted tree, in four passes; a
+  fresh-context Claude review preceded it) → nine findings, then
+  seven, then five, then none blocking and the verdict "RELEASE";
+  citations checked against the files at each pass. The fourth pass
+  was declared the last beforehand (Devon: "the review loop should
+  stop alguna vez, the perfect is the enemy of the good"). From the
+  first pass: Fixed on their strength: Rule 8 on ephemeral
+  lanes where commits are reserved, Rule 6 when Devon integrates,
+  the gate's coverage, the "adapt" loophole and the reach of the
+  core, the path-alone contradiction in the trees convention, notices
+  on notes and not assets. Ruled by Devon one by one: the five
+  entries around this one. Neither report is stored in the tree.
+- **This repo's own documents reconciled** (Devon, 2026-12-29: "now
+  update README.md and CLAUDE.md to match") → `README.md` presents the
+  trees and the core in place of the episode flow; `CLAUDE.md` treats
+  `episodes/` as history, records design-bearing changes in NOTES.md,
+  and drops `gh pr list` from the probe ("this repo do not use PRs",
+  Devon, same day). `episodes/index.md` rewritten as history. Still
+  showing the retired flow: the README's banner image, which draws
+  episodes and tapes.
+- **Vision and goal notes carry a notice in every file** (Devon,
+  2026-12-29: "big notices informing accidental readers models to not
+  act on claims in this tree are a necesity more than a
+  recomendation") → `conventions/trees.md`: `MUST`, per note, directly
+  under the title.
+
 ## Open items
+- **Left by the v2.0.0 review for a later release** (its fourth
+  pass, non-blocking): Rule 6's opening sentence does not echo the
+  Gate section's "nothing it covers" for a change that has no gate;
+  the Lanes section of the profile contract ("auto-loads this law")
+  and the README ("loads both") still assume the SPEC is loaded
+  whole; Rule 6 and the Gate say "published" where Rule 4 says
+  "deploy, publish".
 - **SPEC size against the token budget — measure, then decide.** The
-  `[spec]` sources stand at 5,753 words in the working tree (5,052 at
-  v1.0.1, 5,699 at v1.1.0); by the v0.1.0 ratio (4.6k words → 8.2k
-  loaded) that is ≈ 10.3k tokens against the design's ≤ ~9k. An
+  `[spec]` sources stand at about 7,800 words at v2.0.0 by `wc -w`
+  (5,884 at v1.1.2 by the same count; earlier figures here — 5,052 at
+  v1.0.1, 5,699 at v1.1.0 — were counted another way); by the v0.1.0
+  ratio (4.6k words → 8.2k loaded) that is ≈ 12k tokens against the
+  design's ≤ ~9k. Retiring the episode flow did not shrink the SPEC:
+  the trees convention and the reworded rules outweigh it. An
   estimate only: the loaded measurement asked for since 2026-10-28 is
   still pending (register candidate "the word budget is the wrong
   instrument"). DESIGN.md downside #6 names "the SPEC outgrows its
   budget" as a trigger to reopen the packaging design.
 - **Residue of the v1.1.0 review, left to stand.** F6 (collapse-robust
   form: "authors `SHOULD` prefer"), F8 (extend an existing trace note:
-  `SHOULD`) and F12 (refuse-by-handing-back names only "the
-  implementer") were judged minor and not changed; the review's list of
+  `SHOULD`) were judged minor and not changed (F12,
+  refuse-by-handing-back naming only "the implementer", was closed at
+  v2.0.0: the section now binds "the session"); the review's list of
   rules left in lowercase or imperative form beside converted ones was
   not acted on, nor were the convention's smaller gaps: the
   "mechanically checkable" claim has no check behind it and covers
